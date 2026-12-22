@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CNS30 升级包</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mut:#64748b;--acc:#1f6feb;--ok:#15803d;--warn:#a16207;--err:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f17;--card:#141a24;--card2:#0f141d;--bd:#283244;--tx:#eef3fb;--mut:#8b97ab;--acc:#2f81f7;--ok:#34d399;--warn:#f59e0b;--err:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
+main{max-width:680px;margin:0 auto;padding:18px 14px 32px}
+h1{font-size:18px;margin:0 0 4px}
+.sub{display:block;font-size:12.5px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px}
+.card h2{font-size:15px;margin:0 0 8px}
+ol{margin:0;padding-left:20px}
+ol li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+input{width:100%;min-height:42px;margin-top:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card2);color:var(--tx);font-size:16px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+ul{list-style:none;margin:0;padding:0}
+li.rel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
+li.rel:first-child{border-top:none}
+li.rel b{display:block;font-size:15px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mut);margin-left:6px;font-weight:600}
+.tag.ok{color:var(--ok);border-color:currentColor}
+.tag.no{color:var(--err);border-color:currentColor}
+a.btn{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:650}
+.note{margin-top:10px;padding:8px 11px;border-radius:10px;background:var(--card2);border:1px solid var(--bd);font-size:12.5px;color:var(--mut)}
+.note.err{color:var(--err)}
+</style>
+</head>
+<body>
+<main>
+  <h1>CNS30 升级包</h1>
+  <span class="sub">车机页面里「云端更新」连不上时用这里：先用手机流量下载，再连上车机上传。</span>
+
+  <div class="card">
+    <h2>怎么装</h2>
+    <ol>
+      <li>在下面点「下载」。比车上新的有好几个时，从旧到新一个一个装。</li>
+      <li>手机连上车机（CarPlay 或车机热点），打开 <code>http://vw-mods.local:8080/</code>，进「升级」页，输入网页口令。</li>
+      <li>点「选择升级包」，选刚下载的 <code>cns30-ota-版本-xxxxxxxx.tar</code>，上传，再安装。</li>
+    </ol>
+    <span class="sub" style="margin-top:8px">包是加密的，只有登记过的车解得开；车机会验签名、核对每个文件。</span>
+  </div>
+
+  <div class="card">
+    <h2>车的编号 <span class="sub" style="display:inline">可以不填</span></h2>
+    <span class="sub">车机页面「这台车」里的编号，16 位。填了会标出哪个包能给这台车。</span>
+    <input id="kid" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="16" placeholder="例如 7be4a23fca1e96c2">
+  </div>
+
+  <div class="card">
+    <h2>版本</h2>
+    <ul id="list"></ul>
+    <div class="note" id="msg">正在读取。</div>
+  </div>
+</main>
+<script>
+(function(){
+  var rels=[], list=document.getElementById("list"), msg=document.getElementById("msg"), kidIn=document.getElementById("kid");
+  function vp(v){ var m=/^v(\d+)\.(\d+)\.(\d+)$/.exec(v||""); return m?[+m[1],+m[2],+m[3]]:null; }
+  function vc(a,b){ var x=vp(a), y=vp(b), i; for(i=0;i<3;i++) if(x[i]!==y[i]) return x[i]<y[i]?-1:1; return 0; }
+  function draw(){
+    var kid=kidIn.value.trim().toLowerCase(), good=/^[0-9a-f]{16}$/.test(kid);
+    list.innerHTML="";
+    rels.forEach(function(r,i){
+      var li=document.createElement("li"), left=document.createElement("div"), b=document.createElement("b"),
+        s=document.createElement("span"), a=document.createElement("a"), t;
+      li.className="rel";
+      b.textContent=r.version;
+      if(i===0){ t=document.createElement("span"); t.className="tag"; t.textContent="最新"; b.appendChild(t); }
+      if(good){
+        t=document.createElement("span");
+        if(r.cars.indexOf(kid)>=0){ t.className="tag ok"; t.textContent="有这台车"; }
+        else { t.className="tag no"; t.textContent="没有这台车"; }
+        b.appendChild(t);
+      }
+      s.className="sub";
+      s.textContent=(r.size/1048576).toFixed(1)+" MB · 给 "+r.cars.length+" 台车 · sha256 "+r.sha256.slice(0,16)+"…";
+      a.className="btn"; a.href=r.file; a.textContent="下载"; a.setAttribute("download",r.file);
+      left.appendChild(b); left.appendChild(s);
+      li.appendChild(left); li.appendChild(a); list.appendChild(li);
+    });
+    if(!rels.length) msg.textContent="云端还没有升级包。";
+    else if(kid&&!good) msg.textContent="编号是 16 位，只有 0-9 和 a-f。";
+    else if(good&&!rels.some(function(r){ return r.cars.indexOf(kid)>=0; })) msg.textContent="哪个包里都没有这台车。在车机页面「设置」里复制登记码，发给卖你升级包的人。";
+    else msg.textContent="";
+    msg.style.display=msg.textContent?"block":"none";
+  }
+  kidIn.addEventListener("input",draw);
+  fetch("index.json",{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("返回 "+r.status);
+    return r.json();
+  }).then(function(j){
+    if(!j||j.format!=="cns30-cloud/1"||!Array.isArray(j.releases)) throw new Error("目录格式不对");
+    rels=j.releases.filter(function(r){
+      return r&&vp(r.version)&&typeof r.file==="string"&&/^cns30-ota-v\d+\.\d+\.\d+-[0-9a-f]{8}\.tar$/.test(r.file)&&
+        typeof r.size==="number"&&typeof r.sha256==="string"&&/^[0-9a-f]{64}$/.test(r.sha256)&&Array.isArray(r.cars);
+    });
+    rels.sort(function(a,b){ return vc(b.version,a.version); });
+    draw();
+  }).catch(function(e){
+    msg.className="note err";
+    msg.textContent="读不到目录（"+(e&&e.message||"连不上")+"）。刷新一下再试。";
+  });
+})();
+</script>
+</body>
+</html>
