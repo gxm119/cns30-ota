@@ -85,7 +85,7 @@ a.btn{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:6
     });
     if(!rels.length) msg.textContent="云端还没有升级包。";
     else if(kid&&!good) msg.textContent="编号是 16 位，只有 0-9 和 a-f。";
-    else if(good&&!rels.some(function(r){ return r.cars.indexOf(kid)>=0; })) msg.textContent="哪个包里都没有这台车。在车机页面「设置」里复制登记码，发给卖你升级包的人。";
+    else if(good&&!rels.some(function(r){ return r.cars.indexOf(kid)>=0; })) msg.textContent="哪个包里都没有这台车。在车机升级页复制登记码，发给卖你升级包的人。";
     else msg.textContent="";
     msg.style.display=msg.textContent?"block":"none";
   }
