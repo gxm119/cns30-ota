@@ -1,7 +1,7 @@
 {
   "format": "cns30-cloud/1",
-  "updated": "2027-01-01T18:06:42+08:00",
+  "updated": "2027-01-01T18:17:42+08:00",
   "releases": [
-    {"version":"v1.0.100","file":"cns30-ota-v1.0.100-2c253942.tar","size":1076736,"sha256":"2c25394245b0e8d6931ac6851add047b031672d8ac32c48bed0e1ed90bdc481e","cars":["03abce89a410229d","32c0f73c1665fb2b","4025de4d6667877e","7be4a23fca1e96c2"]}
+    {"version":"v1.0.100","file":"cns30-ota-v1.0.100-c5e70575.tar","size":1077760,"sha256":"c5e705758406f399c986d0e79008d8ea1516722e0e33f9b8e0cb7ef1383b9419","cars":["03abce89a410229d","2ecd80d0b0cd33e1","32c0f73c1665fb2b","4025de4d6667877e","7be4a23fca1e96c2"]}
   ]
 }
