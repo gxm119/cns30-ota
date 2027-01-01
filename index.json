@@ -1,6 +1,6 @@
 {
   "format": "cns30-cloud/1",
-  "updated": "2027-01-01T17:06:23+08:00",
+  "updated": "2027-01-01T18:06:42+08:00",
   "releases": [
     {"version":"v1.0.100","file":"cns30-ota-v1.0.100-2c253942.tar","size":1076736,"sha256":"2c25394245b0e8d6931ac6851add047b031672d8ac32c48bed0e1ed90bdc481e","cars":["03abce89a410229d","32c0f73c1665fb2b","4025de4d6667877e","7be4a23fca1e96c2"]}
   ]
