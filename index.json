@@ -1,9 +1,10 @@
 {
   "format": "cns30-cloud/1",
-  "updated": "2027-01-02T18:41:39+08:00",
+  "updated": "2027-01-02T18:56:57+08:00",
   "releases": [
-    {"version":"v1.0.100","file":"cns30-ota-v1.0.100-df0ec93f.tar","size":1080320,"sha256":"df0ec93fd6919e2899385c53377e5d9dfede803ff239ea2c085fef5af8844240","cars":["0fb96342039bfb32","32c0f73c1665fb2b","4025de4d6667877e","7be4a23fca1e96c2"]},
+    {"version":"v1.0.100","file":"cns30-ota-v1.0.100-df0ec93f.tar","size":1080320,"sha256":"df0ec93fd6919e2899385c53377e5d9dfede803ff239ea2c085fef5af8844240","cars":["32c0f73c1665fb2b","4025de4d6667877e","7be4a23fca1e96c2"]},
     {"version":"v1.0.102","file":"cns30-ota-v1.0.102-1fc20ad5.tar","size":62125568,"sha256":"1fc20ad51004e0e2c29080e51b7daf82c3dcf914a20785d654666c1ff2bfa79c","cars":["03abce89a410229d","2ecd80d0b0cd33e1"]},
-    {"version":"v1.0.103","file":"cns30-ota-v1.0.103-fc46c781.tar","size":61300736,"sha256":"fc46c781b8b924d50b47bf2f89e58be674d1698991d577d542af46b58ed873d9","cars":["9098dc90cb42c194"]}
+    {"version":"v1.0.103","file":"cns30-ota-v1.0.103-fc46c781.tar","size":61300736,"sha256":"fc46c781b8b924d50b47bf2f89e58be674d1698991d577d542af46b58ed873d9","cars":["9098dc90cb42c194"]},
+    {"version":"v1.0.104","file":"cns30-ota-v1.0.104-524c41b7.tar","size":60120576,"sha256":"524c41b76410811a1fad42f27e3eede187b29b6e14e1fac4df99dc9a98a1c396","cars":["0fb96342039bfb32"]}
   ]
 }
